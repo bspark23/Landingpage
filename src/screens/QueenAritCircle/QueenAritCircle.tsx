@@ -4,6 +4,43 @@ import { Avatar, AvatarImage } from "../../components/ui/avatar";
 import { Button } from "../../components/ui/button";
 import { Card, CardContent } from "../../components/ui/card";
 
+// Add CSS styles for horizontal scrolling animations
+const scrollingStyles = `
+  @keyframes scrollHorizontal {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+  
+  .scroll-container {
+    display: flex;
+    animation: scrollHorizontal 30s linear infinite;
+    width: fit-content;
+  }
+  
+  .scroll-container:hover {
+    animation-play-state: paused;
+  }
+  
+  .testimonials-scroll {
+    display: inline-flex;
+    animation: scrollHorizontal 40s linear infinite;
+    width: fit-content;
+  }
+  
+  .testimonials-scroll:hover {
+    animation-play-state: paused;
+  }
+`;
+
+// Inject styles
+const styleSheet = document.createElement("style");
+styleSheet.textContent = scrollingStyles;
+document.head.appendChild(styleSheet);
+
 const gridLines = [
   { type: "horizontal", className: "w-[1440px] h-px top-[646px] left-[67px]" },
   { type: "horizontal", className: "w-[1440px] h-px top-[446px] left-[67px]" },
@@ -205,15 +242,17 @@ export const QueenAritCircle = (): JSX.Element => {
               </CardContent>
             </Card>
 
-            <div className="inline-flex items-center absolute top-[220px] left-[657px]">
-              {profileAvatars.map((avatar, index) => (
-                <Avatar
-                  key={`avatar-${index}`}
-                  className={`relative w-12 h-12 ${index > 0 ? "-ml-4" : ""} rounded-[900000000px] border-2 border-solid border-white ${avatar.background}`}
-                >
-                  <AvatarImage src="" />
-                </Avatar>
-              ))}
+            <div className="absolute top-[220px] left-[657px] overflow-hidden w-[126px] h-12">
+              <div className="scroll-container">
+                {[...profileAvatars, ...profileAvatars].map((avatar, index) => (
+                  <Avatar
+                    key={`avatar-${index}`}
+                    className={`relative w-12 h-12 ${index > 0 ? "ml-[-16px]" : ""} rounded-[900000000px] border-2 border-solid border-white ${avatar.background} flex-shrink-0`}
+                  >
+                    <AvatarImage src="" />
+                  </Avatar>
+                ))}
+              </div>
             </div>
 
             <Button
@@ -262,11 +301,11 @@ export const QueenAritCircle = (): JSX.Element => {
         </section>
 
         <section className="absolute w-[1440px] h-[58px] top-[910px] left-0 overflow-hidden">
-          <div className="inline-flex items-start gap-12 relative left-[-188px]">
+          <div className="testimonials-scroll">
             {[...testimonials, ...testimonials].map((testimonial, index) => (
               <article
                 key={`testimonial-${index}`}
-                className="inline-flex items-start gap-2 relative flex-[0_0_auto]"
+                className="inline-flex items-start gap-2 relative flex-[0_0_auto] mx-6"
               >
                 <Avatar
                   className={`relative w-12 h-12 rounded-[900000000px] ${testimonial.avatar.includes("url(/frame-16-3.svg)") ? "bg-[url(/frame-16-3.svg)] bg-cover bg-[50%_50%]" : testimonial.avatar}`}
